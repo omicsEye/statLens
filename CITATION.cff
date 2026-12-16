@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+message: "If you use statLens, please cite the preprint below."
+title: "statLens"
+license-url: "https://github.com/omicsEye/statLens/blob/main/LICENSE"
+repository-code: "https://github.com/omicsEye/statLens"
+url: "https://statlens.ai"
+authors:
+  - family-names: Fu
+    given-names: Dezhao
+    orcid: "https://orcid.org/0009-0002-9974-0609"
+  - family-names: Patil
+    given-names: Ajinkya
+    orcid: "https://orcid.org/0009-0007-7624-6188"
+  - family-names: Kush
+    given-names: Udbhav
+    orcid: "https://orcid.org/0009-0004-9503-3311"
+  - family-names: Taheriyoun
+    given-names: Ali Reza
+    orcid: "https://orcid.org/0000-0002-2282-7741"
+  - family-names: Rahnavard
+    given-names: Ali
+    orcid: "https://orcid.org/0000-0002-9710-0248"
+preferred-citation:
+  type: article
+  title: "statLens enables accurate and interpretable statistical intelligence"
+  authors:
+    - family-names: Fu
+      given-names: Dezhao
+    - family-names: Patil
+      given-names: Ajinkya
+    - family-names: Kush
+      given-names: Udbhav
+    - family-names: Taheriyoun
+      given-names: Ali Reza
+    - family-names: Rahnavard
+      given-names: Ali
+  journal: "bioRxiv"
+  year: 2026
+  doi: "10.64898/2026.11.16.767003"
+  url: "https://www.biorxiv.org/content/10.64898/2026.11.16.767003v1"

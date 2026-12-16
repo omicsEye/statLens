@@ -1,0 +1,373 @@
+{
+  "answers": {
+    "background_and_variables": {
+      "biological_system": "Long-term hematopoietic stem cells (LT-HSCs) sorted from the bone marrow of young (10-16 weeks old) and aged (>80 weeks old) C57BL/6 mice",
+      "biological_unit": "One cultured population of sorted LT-HSCs (one library)",
+      "sample_id_column": "sample_id",
+      "main_condition_variable": "condition",
+      "group_label_meanings": {
+        "aged_control": "aged cells without Ri",
+        "aged_Ri": "aged cells with Ri",
+        "young_control": "young cells without Ri"
+      },
+      "time_variable": "No time variable",
+      "time_meaning_and_unit": null
+    },
+    "research_question_and_comparison": {
+      "research_question": "Which genes are differentially expressed in aged LT-HSCs treated with the RhoA inhibitor (aged_Ri) compared with untreated aged LT-HSCs (aged_control)?",
+      "question_type": "A difference between groups",
+      "comparison_group": "aged_Ri",
+      "reference_group": "aged_control",
+      "analysis_sample_range": "A specified subset",
+      "subset_definition": {
+        "column": "condition",
+        "values": [
+          "aged_control",
+          "aged_Ri"
+        ]
+      }
+    },
+    "sample_dependence_and_replicates": {
+      "shared_biological_origin": "No",
+      "biological_unit_id_column": null,
+      "sampling_relationship": null,
+      "technical_replicate_status": "None"
+    },
+    "batch_and_other_variables": {
+      "batch_columns": [
+        "batch",
+        "src_batch"
+      ],
+      "batch_meanings": {
+        "batch": "The GEO code labelled 'sequencing batch' (1, 2, 3, and '1+3' for a young sample outside this subset), grouping the samples by the sequencing batch recorded in the archive.",
+        "src_batch": "The same sequencing-batch code as `batch`, carried in a second metadata column with identical values."
+      },
+      "relevant_variable_columns": [
+        "No other relevant variables"
+      ],
+      "variable_meanings": null,
+      "prespecified_adjustment_requirements": null
+    },
+    "data_context": {
+      "measurement_technology": "Bulk RNA-seq",
+      "feature_type": "Gene",
+      "value_unit": "Raw counts",
+      "log_scale": "Linear",
+      "other_processing": "Gene-level read-pair counts from featureCounts; multi-mapping reads were counted fractionally, so the counts were rounded to whole numbers."
+    }
+  },
+  "design_card": [
+    {
+      "section": "File upload",
+      "key": "omics_feature_matrix",
+      "design_field": "Omics feature matrix",
+      "label": "omics_feature_matrix.tsv",
+      "field_provenance": "user"
+    },
+    {
+      "section": "File upload",
+      "key": "metadata",
+      "design_field": "Metadata",
+      "label": "metadata.tsv",
+      "field_provenance": "user"
+    },
+    {
+      "section": "2.0 Data Description",
+      "key": null,
+      "design_field": "Matrix samples",
+      "label": "9",
+      "field_provenance": "derived"
+    },
+    {
+      "section": "2.0 Data Description",
+      "key": null,
+      "design_field": "Matrix genes",
+      "label": "21,939",
+      "field_provenance": "derived"
+    },
+    {
+      "section": "2.0 Data Description",
+      "key": null,
+      "design_field": "Matrix gene ID column",
+      "label": "gene_id",
+      "field_provenance": "derived"
+    },
+    {
+      "section": "2.0 Data Description",
+      "key": null,
+      "design_field": "Omics data type",
+      "label": "Whole numbers ≥ 0 (count-like) · 0 to 2,663,883",
+      "field_provenance": "derived"
+    },
+    {
+      "section": "2.0 Data Description",
+      "key": null,
+      "design_field": "Metadata",
+      "label": "9 rows × 22 columns",
+      "field_provenance": "derived"
+    },
+    {
+      "section": "2.0 Data Description",
+      "key": null,
+      "design_field": "Matrix samples found in Sample ID column",
+      "label": "9 of 9 found in “sample_id”.",
+      "field_provenance": "derived"
+    },
+    {
+      "section": "2.0 Data Description",
+      "key": null,
+      "design_field": "Samples per “condition” level",
+      "label": "aged_Ri 3 · aged_control 3 · young_control 3",
+      "field_provenance": "derived"
+    },
+    {
+      "section": "2.0 Data Description",
+      "key": null,
+      "design_field": "Samples kept by the subset",
+      "label": "6 of 9",
+      "field_provenance": "derived"
+    },
+    {
+      "section": "2.1 Experimental background and variable description",
+      "key": "biological_system",
+      "design_field": "Biological system",
+      "label": "Long-term hematopoietic stem cells (LT-HSCs) sorted from the bone marrow of young (10-16 weeks old) and aged (>80 weeks old) C57BL/6 mice",
+      "field_provenance": "llm"
+    },
+    {
+      "section": "2.1 Experimental background and variable description",
+      "key": "biological_unit",
+      "design_field": "Biological unit",
+      "label": "One cultured population of sorted LT-HSCs (one library)",
+      "field_provenance": "llm"
+    },
+    {
+      "section": "2.1 Experimental background and variable description",
+      "key": "sample_id_column",
+      "design_field": "Sample ID column",
+      "label": "sample_id",
+      "field_provenance": "derived"
+    },
+    {
+      "section": "2.1 Experimental background and variable description",
+      "key": "main_condition_variable",
+      "design_field": "Main condition variable",
+      "label": "condition",
+      "field_provenance": "llm"
+    },
+    {
+      "section": "2.1 Experimental background and variable description",
+      "key": "group_label_meanings",
+      "design_field": "Group label meanings",
+      "label": "aged_control: aged cells without Ri; aged_Ri: aged cells with Ri; young_control: young cells without Ri",
+      "field_provenance": "llm"
+    },
+    {
+      "section": "2.1 Experimental background and variable description",
+      "key": "time_variable",
+      "design_field": "Time variable",
+      "label": "No time variable",
+      "field_provenance": "llm"
+    },
+    {
+      "section": "2.2 Research question and comparison setup",
+      "key": "research_question",
+      "design_field": "Research question",
+      "label": "Which genes are differentially expressed in aged LT-HSCs treated with the RhoA inhibitor (aged_Ri) compared with untreated aged LT-HSCs (aged_control)?",
+      "field_provenance": "llm"
+    },
+    {
+      "section": "2.2 Research question and comparison setup",
+      "key": "question_type",
+      "design_field": "What the question compares",
+      "label": "A difference between groups",
+      "field_provenance": "llm"
+    },
+    {
+      "section": "2.2 Research question and comparison setup",
+      "key": "comparison_group",
+      "design_field": "Comparison group",
+      "label": "aged_Ri",
+      "field_provenance": "llm"
+    },
+    {
+      "section": "2.2 Research question and comparison setup",
+      "key": "reference_group",
+      "design_field": "Reference group",
+      "label": "aged_control",
+      "field_provenance": "llm"
+    },
+    {
+      "section": "2.2 Research question and comparison setup",
+      "key": "analysis_sample_range",
+      "design_field": "Analysis sample range",
+      "label": "A specified subset",
+      "field_provenance": "llm"
+    },
+    {
+      "section": "2.2 Research question and comparison setup",
+      "key": "subset_definition",
+      "design_field": "Subset definition",
+      "label": "condition = aged_control, aged_Ri",
+      "field_provenance": "llm"
+    },
+    {
+      "section": "2.3 Sample dependence and technical replicates",
+      "key": "shared_biological_origin",
+      "design_field": "Shared biological origin",
+      "label": "No",
+      "field_provenance": "llm"
+    },
+    {
+      "section": "2.3 Sample dependence and technical replicates",
+      "key": "technical_replicate_status",
+      "design_field": "Technical replicate status",
+      "label": "None",
+      "field_provenance": "llm"
+    },
+    {
+      "section": "2.4 Batch and other variables",
+      "key": "batch_columns",
+      "design_field": "Batch columns",
+      "label": "batch, src_batch",
+      "field_provenance": "llm"
+    },
+    {
+      "section": "2.4 Batch and other variables",
+      "key": "batch_meanings",
+      "design_field": "Batch meanings",
+      "label": "batch: The GEO code labelled 'sequencing batch' (1, 2, 3, and '1+3' for a young sample outside this subset), grouping the samples by the sequencing batch recorded in the archive.; src_batch: The same sequencing-batch code as `batch`, carried in a second metadata column with identical values.",
+      "field_provenance": "llm"
+    },
+    {
+      "section": "2.4 Batch and other variables",
+      "key": "relevant_variable_columns",
+      "design_field": "Relevant variable columns",
+      "label": "No other relevant variables",
+      "field_provenance": "llm"
+    },
+    {
+      "section": "2.5 Data context",
+      "key": "measurement_technology",
+      "design_field": "Measurement technology",
+      "label": "Bulk RNA-seq",
+      "field_provenance": "llm"
+    },
+    {
+      "section": "2.5 Data context",
+      "key": "feature_type",
+      "design_field": "Feature type",
+      "label": "Gene",
+      "field_provenance": "llm"
+    },
+    {
+      "section": "2.5 Data context",
+      "key": "value_unit",
+      "design_field": "Value unit",
+      "label": "Raw counts",
+      "field_provenance": "llm"
+    },
+    {
+      "section": "2.5 Data context",
+      "key": "log_scale",
+      "design_field": "Log scale",
+      "label": "Linear",
+      "field_provenance": "llm"
+    },
+    {
+      "section": "2.5 Data context",
+      "key": "other_processing",
+      "design_field": "Other processing",
+      "label": "Gene-level read-pair counts from featureCounts; multi-mapping reads were counted fractionally, so the counts were rounded to whole numbers.",
+      "field_provenance": "llm"
+    },
+    {
+      "section": "2.6 Primary contrast",
+      "key": "primary_contrast",
+      "design_field": "Primary contrast",
+      "label": "BG · Basic two-group",
+      "field_provenance": "derived"
+    },
+    {
+      "section": "2.6 Primary contrast",
+      "key": "primary_group_column",
+      "design_field": "Group column",
+      "label": "condition",
+      "field_provenance": "derived"
+    },
+    {
+      "section": "2.6 Primary contrast",
+      "key": "primary_comparison",
+      "design_field": "Comparison",
+      "label": "“condition”: aged_Ri compared with the reference aged_control. Samples: the 6 samples with condition = aged_control, aged_Ri.",
+      "field_provenance": "derived"
+    },
+    {
+      "section": "2.6 Primary contrast",
+      "key": "primary_null_hypothesis",
+      "design_field": "Null hypothesis",
+      "label": "H0_i: β_Gi = 0 — aged_Ri and aged_control have the same adjusted mean.",
+      "field_provenance": "derived"
+    },
+    {
+      "section": "2.6 Primary contrast",
+      "key": "primary_alternative_hypothesis",
+      "design_field": "Alternative hypothesis",
+      "label": "H1_i: β_Gi ≠ 0 — Their adjusted means differ.",
+      "field_provenance": "derived"
+    },
+    {
+      "section": "2.7 Subject dependence",
+      "key": "subject_dependence",
+      "design_field": "Subject dependence",
+      "label": "IND · Independent",
+      "field_provenance": "derived"
+    },
+    {
+      "section": "2.7 Subject dependence",
+      "key": "subject_description",
+      "design_field": "Description",
+      "label": "The Design card says no samples share a biological origin (2.3), so every analysed sample is independent.",
+      "field_provenance": "derived"
+    },
+    {
+      "section": "2.7 Subject dependence",
+      "key": "subject_term",
+      "design_field": "Subject term",
+      "label": "I_S = 0 (no subject term is included) — No subject term is included: every analysed sample is treated as independent.",
+      "field_provenance": "derived"
+    }
+  ],
+  "suggestions": {
+    "batch_columns": {
+      "run": {
+        "prompt_version": "suggest-batch-prompt-1.2.0",
+        "model": "deepseek-flash",
+        "time_utc": "2026-10-21T19:34:08+00:00"
+      },
+      "basis": {
+        "batch_columns": "batch: The column is named `batch` and the input states the GEO records label this code 'sequencing batch'; that the codes' practical correspondence is unexplained and that expression shows no clear grouping by them does not take the technical meaning away from the label. · src_batch: The input describes `src_batch` as the same GEO 'sequencing batch' code copied into another column, and its values (1, 2, 3) match `batch` exactly."
+      },
+      "evidence": null,
+      "dropped": [],
+      "warnings": [],
+      "left_out": [
+        {
+          "column": "group",
+          "kind": "not_for_this_step",
+          "reason": "It records only whether Ri was added — a copy of `treatment`, i.e. the treatment condition of 2.1, not a technical step."
+        },
+        {
+          "column": "treatment",
+          "kind": "not_for_this_step",
+          "reason": "It records whether the RhoA inhibitor was added, which is the experimental condition of the comparison itself, not a batch."
+        },
+        {
+          "column": "characteristics",
+          "kind": "not_for_this_step",
+          "reason": "A key-value annotation string that repeats the treatment and the sequencing batch and adds only constant attributes, so it is not a batch of its own."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,66 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "edit_cell",
+      "description": "Edit the notebook by modifying a specific code cell.\n\nONLY CODE CELLS ARE SUPPORTED. Do no attempt to write Markdown or raw text,\nthough you are permitted (and encouraged) to write comments in the code cells.\nThe notebook will be automatically rerun if a successful edit is made.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "contents": {
+            "type": "string",
+            "title": "Contents",
+            "description": "Cell contents to insert. We assume the cell is a code block."
+          },
+          "idx": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Idx",
+            "description": "Index of the cell to edit. If not provided (None default),\nthen appends a new cell."
+          }
+        },
+        "required": [
+          "contents"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "list_workdir",
+      "description": "Recursively lists the contents of the working directory.\n\nThe contents is represented as a nested JSON dictionary.",
+      "parameters": {
+        "type": "object",
+        "properties": {}
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "submit_answer",
+      "description": "Submit your answer to the current question.\n\nThe answer is the letter of one option wrapped in XML tags, e.g. \"<answer>B</answer>\".\nA submitted answer cannot be changed. The next question, if any, is shown in this tool's reply;\nthe episode ends after the answer to the last question.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "answer": {
+            "type": "string",
+            "title": "Answer",
+            "description": "The letter of the chosen option, wrapped in <answer></answer> tags"
+          }
+        },
+        "required": [
+          "answer"
+        ]
+      }
+    }
+  }
+]

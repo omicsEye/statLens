@@ -1,0 +1,125 @@
+statLens Academic Research License
+Version 1.1 — December 11, 2026
+
+Copyright (c) 2026 The George Washington University. All rights reserved.
+
+In this License, "Licensor" means The George Washington University ("GWU"),
+acting through its Technology Commercialization Office.
+
+PATENT NOTICE
+
+The methods and software in this repository ("statLens") are the subject of
+a pending patent application filed by The George Washington University (GWU).
+No right or license under any patent or patent application is granted except
+the limited right stated in Section 1.
+
+1. LIMITED GRANT
+
+Subject to the terms of this License, an individual researcher, or a
+non-profit academic or government research institution (the "Licensee"),
+may use, copy, and modify statLens, including its source code, prompts,
+documentation, data, and figures (the "Software"), free of charge, solely
+for the following purposes ("Permitted Use"):
+
+  a. reviewing, reproducing, or verifying the results of the publication
+     cited in Section 2(b), including peer review; and
+  b. the Licensee's own internal, non-commercial academic research and
+     teaching.
+
+To the extent necessary for Permitted Use only, this includes a limited,
+non-exclusive, non-transferable right to practice the pending patent. No
+other use is permitted.
+
+Files distributed under a third-party license, as identified in a NOTICE
+file, are excluded from this License and governed by their own license
+terms. These include the files listed in
+evaluation/evaluation-autonomous-agent/NOTICE, which are licensed under the
+Apache License, Version 2.0.
+
+2. CONDITIONS
+
+a. This copyright notice, the patent notice, and this License must be kept
+   in all copies or portions of the Software.
+
+b. Any publication, presentation, or other work that uses the Software or
+   results obtained with it must cite the following, or its peer-reviewed
+   published version:
+
+   Fu D, Patil A, Kush U, Taheriyoun AR, Rahnavard A. statLens enables
+   accurate and interpretable statistical intelligence. bioRxiv 2026.
+   doi: 10.64898/2026.11.16.767003
+
+3. RESTRICTIONS
+
+Without the prior written permission of the Licensor, the Licensee may not:
+
+  a. use the Software for any Commercial Use (defined in Section 4);
+  b. subject to Section 1(a), use the Software by, on behalf of, or for the
+     benefit of any for-profit entity, including for research or internal
+     evaluation;
+  c. redistribute, publish, sublicense, sell, rent, or lend the Software or
+     any modified or derivative version of it, except by linking to this
+     repository;
+  d. offer the Software, or any part of its functionality, to third parties
+     as a hosted, web, cloud, or software-as-a-service application;
+  e. use the Software, its prompts, its outputs, or its data to develop,
+     train, fine-tune, or evaluate any product, service, model, or tool
+     intended to compete with the Software. This clause does not restrict
+     Permitted Use under Section 1(a);
+  f. use the Software, its prompts, or its data to train or fine-tune any
+     machine-learning or artificial-intelligence model;
+  g. remove, alter, or obscure any copyright, patent, or license notice; or
+  h. use the names "statLens", "The George Washington University", or the
+     names of the authors to endorse or promote any product or service.
+
+4. COMMERCIAL AND OTHER USE
+
+"Commercial Use" means any use of the Software, or of any work derived from
+it, for commercial advantage or monetary compensation. This includes,
+without limitation: incorporation into a product or service; use in
+providing paid services, consulting, or contract or sponsored research; and
+any use by or for a for-profit entity.
+
+Commercial Use, and any use not expressly permitted under Section 1,
+requires a separate written license agreement. For a commercial license or
+any other permission, contact:
+
+   Technology Commercialization Office
+   The George Washington University
+   tco@gwu.edu
+
+5. NO OTHER RIGHTS
+
+Except as expressly stated in this License, no right, title, or license is
+granted, by implication, estoppel, or otherwise, under any copyright, patent,
+trademark, or other intellectual property right of GWU or the authors. All
+rights not expressly granted are reserved.
+
+6. TERMINATION
+
+This License terminates automatically and immediately if the Licensee fails
+to comply with any of its terms. On termination the Licensee must stop all
+use of the Software and destroy all copies in its possession.
+
+The rights granted under Section 1(a) are irrevocable for the limited purpose
+of reviewing, reproducing, or verifying the publication cited in Section 2(b),
+except for termination under the preceding paragraph. All other rights granted
+under this License may be revoked by the Licensor at any time by written
+notice.
+
+7. GOVERNING LAW
+
+This License is governed by the laws of the District of Columbia, without
+regard to its conflict of laws provisions.
+
+8. DISCLAIMER OF WARRANTY AND LIMITATION OF LIABILITY
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS, COPYRIGHT HOLDERS, OR THE GEORGE WASHINGTON UNIVERSITY BE LIABLE FOR
+ANY CLAIM, DAMAGES, OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+TORT, OR OTHERWISE, ARISING FROM, OUT OF, OR IN CONNECTION WITH THE SOFTWARE
+OR THE USE OR OTHER DEALINGS IN THE SOFTWARE. RESULTS PRODUCED WITH THE
+SOFTWARE, INCLUDING STATISTICAL ANALYSES AND RECOMMENDATIONS, MUST BE
+REVIEWED BY THE USER AND ARE NOT A SUBSTITUTE FOR PROFESSIONAL JUDGMENT.

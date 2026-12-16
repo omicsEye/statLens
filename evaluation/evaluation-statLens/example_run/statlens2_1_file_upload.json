@@ -1,0 +1,88 @@
+{
+  "files": [
+    {
+      "key": "omics_feature_matrix",
+      "name": "omics_feature_matrix.tsv"
+    },
+    {
+      "key": "metadata",
+      "name": "metadata.tsv"
+    }
+  ],
+  "api_test": {
+    "status": "ok",
+    "model": "deepseek-flash",
+    "detail": "reply: “ok”"
+  },
+  "strategy_method": "direct_prompting",
+  "study_description": "We studied long-term hematopoietic stem cells (LT-HSCs) sorted from the bone marrow of young (10-16 weeks old) and aged (>80 weeks old) C57BL/6 mice and cultured ex vivo for 16 hours; the RhoA inhibitor Rhosin (Ri, 100 µM) was added to aged cells only. The three conditions, three samples each, are in the `condition` column: young_control (young cells without Ri), aged_control (aged cells without Ri) and aged_Ri (aged cells with Ri). The `group` column, copied in `treatment`, records only whether Ri was added, so its control level pools young and aged cells. The `time` column, copied in `age`, holds the donor age, not a sampling time: all samples were collected at the end of the 16-hour culture, so there is no time variable.\n\nEach sample is one cultured population of sorted LT-HSCs and one library; there are no technical replicates. No mouse or sort identifiers are recorded, and no record links an aged control to a particular Ri-treated sample; the numbers 1 to 3 in the sample names only count the samples within each condition. The GEO records also carry a code labelled 'sequencing batch', copied into `batch` and `src_batch` (1, 2, 3, and '1+3' for one young sample), with no explanation beyond that label. We cannot tell what the codes, including '1+3', correspond to in practice, and the expression data show no clear grouping by them, so the batch structure of these samples is unknown to us. No other variable matters to us; the remaining columns are annotations or constant.\n\nThese are bulk RNA-seq data from SMART-Seq v4 low-input libraries. The matrix holds gene-level read-pair counts from featureCounts for protein-coding genes; multi-mapping reads were counted fractionally, so the counts have been rounded to whole numbers.\n\nOur question is which genes are differentially expressed in aged LT-HSCs treated with the RhoA inhibitor (aged_Ri) compared with untreated aged LT-HSCs (aged_control). Only the six samples with `condition` aged_control or aged_Ri are part of this question; the young_control samples are not.",
+  "extraction": {
+    "answers": {
+      "biological_system": {
+        "evidence": "We studied long-term hematopoietic stem cells (LT-HSCs) sorted from the bone marrow of young (10-16 weeks old) and aged (>80 weeks old) C57BL/6 mice"
+      },
+      "biological_unit": {
+        "evidence": "Each sample is one cultured population of sorted LT-HSCs and one library"
+      },
+      "main_condition_variable": {
+        "evidence": "The three conditions, three samples each, are in the `condition` column: young_control (young cells without Ri), aged_control (aged cells without Ri) and aged_Ri (aged cells with Ri)."
+      },
+      "group_label_meanings": {
+        "evidence": "young_control (young cells without Ri), aged_control (aged cells without Ri) and aged_Ri (aged cells with Ri)"
+      },
+      "time_variable": {
+        "evidence": "The `time` column, copied in `age`, holds the donor age, not a sampling time: all samples were collected at the end of the 16-hour culture, so there is no time variable."
+      },
+      "research_question": {
+        "evidence": "Our question is which genes are differentially expressed in aged LT-HSCs treated with the RhoA inhibitor (aged_Ri) compared with untreated aged LT-HSCs (aged_control)."
+      },
+      "question_type": {
+        "evidence": "Our question is which genes are differentially expressed in aged LT-HSCs treated with the RhoA inhibitor (aged_Ri) compared with untreated aged LT-HSCs (aged_control)."
+      },
+      "comparison_group": {
+        "evidence": "differentially expressed in aged LT-HSCs treated with the RhoA inhibitor (aged_Ri) compared with untreated aged LT-HSCs (aged_control)"
+      },
+      "reference_group": {
+        "evidence": "compared with untreated aged LT-HSCs (aged_control)"
+      },
+      "analysis_sample_range": {
+        "evidence": "Only the six samples with `condition` aged_control or aged_Ri are part of this question; the young_control samples are not."
+      },
+      "subset_definition": {
+        "evidence": "Only the six samples with `condition` aged_control or aged_Ri are part of this question"
+      },
+      "shared_biological_origin": {
+        "evidence": "No mouse or sort identifiers are recorded, and no record links an aged control to a particular Ri-treated sample"
+      },
+      "technical_replicate_status": {
+        "evidence": "there are no technical replicates"
+      },
+      "relevant_variable_columns": {
+        "evidence": "No other variable matters to us; the remaining columns are annotations or constant."
+      },
+      "measurement_technology": {
+        "evidence": "These are bulk RNA-seq data from SMART-Seq v4 low-input libraries."
+      },
+      "feature_type": {
+        "evidence": "gene-level read-pair counts from featureCounts for protein-coding genes"
+      },
+      "value_unit": {
+        "evidence": "The matrix holds gene-level read-pair counts from featureCounts for protein-coding genes"
+      },
+      "log_scale": {
+        "evidence": "The matrix holds gene-level read-pair counts from featureCounts for protein-coding genes"
+      },
+      "other_processing": {
+        "evidence": "multi-mapping reads were counted fractionally, so the counts have been rounded to whole numbers"
+      }
+    },
+    "left_out": [],
+    "notes": "The DESCRIPTION says the sequencing-batch codes (batch, src_batch) cannot be interpreted and that the batch structure is unknown, so the batch fields are left for you. It also states that the time/age column holds donor age, not sampling time, and that no mouse or sort identifiers exist.",
+    "run": {
+      "prompt_version": "describe-study-prompt-1.2.0",
+      "model": "deepseek-flash",
+      "time_utc": "2026-10-21T19:33:23+00:00"
+    },
+    "out_of_date": false
+  }
+}

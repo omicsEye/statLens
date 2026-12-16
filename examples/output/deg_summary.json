@@ -1,0 +1,82 @@
+{
+  "significance_rule_primary": "padj < 0.05 and |effect_size| >= 1.0",
+  "fdr_level": 0.05,
+  "lfc_cutoff": 1.0,
+  "n_genes_tested": 14366,
+  "n_genes_without_pvalue": 5,
+  "n_fdr_significant": 1557,
+  "n_fdr_significant_up": 922,
+  "n_fdr_significant_down": 635,
+  "n_significant": 533,
+  "n_up_in_DHT": 442,
+  "n_down_in_DHT": 91,
+  "significant_by_biotype": {
+    "protein_coding": 352,
+    "processed_pseudogene": 110,
+    "transcribed_processed_pseudogene": 29,
+    "lncRNA": 22,
+    "transcribed_unprocessed_pseudogene": 7,
+    "not in Ensembl release": 3,
+    "unprocessed_pseudogene": 3,
+    "TEC": 3,
+    "IG_C_gene": 2,
+    "IG_V_gene": 1,
+    "transcribed_unitary_pseudogene": 1
+  },
+  "significant_without_symbol": 3,
+  "top10_up_by_padj": [
+    "Mup20",
+    "Mup7",
+    "Gm13456",
+    "C330002G04Rik",
+    "Mup-ps19",
+    "Mup14",
+    "Flnc",
+    "Cyp4a12b",
+    "Gm6560",
+    "Mup11"
+  ],
+  "top10_down_by_padj": [
+    "Fmo3",
+    "Slc22a27",
+    "Nt5e",
+    "Hao2",
+    "Cyp3a44",
+    "Cyp2a4",
+    "Rdh16f2",
+    "Cyp2b13",
+    "Aldh3b3",
+    "Sult3a1"
+  ],
+  "largest_lfc_up": [
+    "Mup7",
+    "Cyp4a12a",
+    "Cyp4a12b",
+    "Mup14",
+    "Mup1",
+    "Hsd3b5",
+    "Mup11",
+    "Pitx3",
+    "Obp2a",
+    "Mup20"
+  ],
+  "largest_lfc_down": [
+    "Fmo3",
+    "Cyp2b13",
+    "Sult3a1",
+    "Sult2a2",
+    "A1bg",
+    "Cyp3a44",
+    "Slc22a26",
+    "Gm29920",
+    "Cyp2a4",
+    "Cyp3a16"
+  ],
+  "annotation": {
+    "source": "Ensembl BioMart, dataset mmusculus_gene_ensembl",
+    "ensembl_release": [
+      116
+    ],
+    "assembly": "GRCm39"
+  }
+}

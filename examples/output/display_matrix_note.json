@@ -1,0 +1,9 @@
+{
+  "source": "engine-normalized counts",
+  "transform": "log2(x + 1)",
+  "used_for": [
+    "PCA",
+    "heatmap"
+  ],
+  "note": "display-only transform; the model is fitted on raw counts"
+}

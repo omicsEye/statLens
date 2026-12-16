@@ -1,0 +1,86 @@
+{
+  "engine": "nb_glm",
+  "engine_impl": "pydeseq2 (DESeq2 port)",
+  "design_formula": "~ group",
+  "design_columns": [
+    "(Intercept)",
+    "group[T.DHT]"
+  ],
+  "design_matrix_rank": 2,
+  "residual_df": 6,
+  "reparameterized": false,
+  "reparameterization_note": "",
+  "test": {
+    "kind": "single_contrast",
+    "description": "DHT \u2212 Veh on group",
+    "coef_names": [
+      "(Intercept)",
+      "group[T.DHT]"
+    ],
+    "tested_columns": [
+      "group[T.DHT]"
+    ],
+    "reduced_formula": "",
+    "nesting": {},
+    "multiple_testing": {
+      "method": "BH",
+      "fdr_level": 0.05,
+      "family": "each primary contrast or omnibus test",
+      "scope": "features that passed the feature filter and have a usable p-value; no independent filtering",
+      "applied_in": "02_multiple_testing_bh.py"
+    }
+  },
+  "contrast_matrix": [
+    [
+      0.0,
+      1.0
+    ]
+  ],
+  "n_samples_used": 8,
+  "sample_scope": {
+    "mode": "all",
+    "n_before": 8,
+    "keep_other_groups_in_fit": false,
+    "rationale": "all eight livers (4 Veh, 4 DHT) belong to the primary comparison",
+    "filters": {},
+    "n_after": 8,
+    "n_excluded": 0
+  },
+  "preprocessing": {
+    "min_total_count": 10,
+    "input_scale_observed": "integer_counts",
+    "log_transform_applied": false,
+    "normalization": "median-of-ratios size factors, estimated inside the engine from the raw counts",
+    "notes": [
+      "raw un-normalized integer counts are passed to the engine; no TPM/FPKM or log-transformed matrix is rounded into counts"
+    ]
+  },
+  "multiple_testing": {
+    "method": "Benjamini-Hochberg",
+    "fdr_level": 0.05,
+    "family": "each primary contrast or omnibus test",
+    "tested_features": "features that passed the feature filter and have a usable p-value; no independent filtering",
+    "independent_filtering": false,
+    "families": [
+      {
+        "test_id": "DHT \u2212 Veh on group",
+        "n_features_in_results": 14371,
+        "n_features_tested": 14366,
+        "n_features_without_pvalue": 5,
+        "n_padj_below_fdr_level": 1557
+      }
+    ],
+    "statement": "Multiple testing correction was performed using the Benjamini\u2013Hochberg procedure to control the false discovery rate at 5% for each primary contrast or omnibus test across tested features."
+  },
+  "n_features_input": 14371,
+  "filter": "total count across analysis samples >= 10",
+  "n_features_tested": 14371,
+  "size_factor_range": [
+    0.9096689698166863,
+    1.1489909275901762
+  ],
+  "alpha": 0.05,
+  "significance_rule": "padj < 0.05 and |effect_size| >= 1.0",
+  "n_fdr_significant": 1557,
+  "n_significant": 533
+}

@@ -1,0 +1,210 @@
+{
+  "formula": "~ factor(batch) + factor(src_batch) + condition",
+  "references": {},
+  "source": "decisions",
+  "proposed_formula": "~ factor(batch) + factor(src_batch) + condition",
+  "out_of_date": false,
+  "check": {
+    "parse": {
+      "ok": true,
+      "terms": [
+        "factor(batch)",
+        "factor(src_batch)",
+        "condition"
+      ]
+    },
+    "n_samples_used": 6,
+    "n_dropped_for_missing_values": 0,
+    "n_columns": 6,
+    "rank": 4,
+    "residual_df": 2,
+    "full_column_rank": false,
+    "terms": [
+      {
+        "name": "factor(batch)",
+        "n_columns": 2,
+        "independent_columns": 2
+      },
+      {
+        "name": "factor(src_batch)",
+        "n_columns": 2,
+        "independent_columns": 0
+      },
+      {
+        "name": "condition",
+        "n_columns": 1,
+        "independent_columns": 1
+      }
+    ],
+    "target": {
+      "term": "condition",
+      "present": true,
+      "n_columns": 1,
+      "independent_columns": 1,
+      "estimable": true
+    },
+    "reduced": "~ factor(batch) + factor(src_batch)",
+    "findings": [
+      {
+        "term": "factor(src_batch)",
+        "severity": "redundant",
+        "text": "Only 0 of the 2 column(s) of factor(src_batch) add anything to the terms before it; the others can be written from earlier columns, so they are excluded from the model that is run. Your primary contrast (condition) is not affected."
+      },
+      {
+        "term": null,
+        "severity": "redundant",
+        "text": "The formula has 6 columns but rank 4: 2 column(s) are redundant. A matrix like this cannot be given to DESeq2 as it is, so the model that is run excludes the redundant columns. Your primary contrast (condition) is not affected."
+      },
+      {
+        "term": null,
+        "severity": "note",
+        "text": "Model matrix: 6 samples, 6 columns, rank 4, residual df 2."
+      }
+    ],
+    "level": 2,
+    "coding": [
+      {
+        "column": "batch",
+        "kind": "categorical",
+        "as_factor": true,
+        "numeric_values": true,
+        "n_levels": 3,
+        "levels": [
+          "1",
+          "2",
+          "3"
+        ],
+        "reference": "1",
+        "reference_source": "default"
+      },
+      {
+        "column": "condition",
+        "kind": "categorical",
+        "as_factor": false,
+        "numeric_values": false,
+        "n_levels": 2,
+        "levels": [
+          "aged_control",
+          "aged_Ri"
+        ],
+        "reference": "aged_control",
+        "reference_source": "design card"
+      },
+      {
+        "column": "src_batch",
+        "kind": "categorical",
+        "as_factor": true,
+        "numeric_values": true,
+        "n_levels": 3,
+        "levels": [
+          "1",
+          "2",
+          "3"
+        ],
+        "reference": "1",
+        "reference_source": "default"
+      }
+    ],
+    "roles": [
+      {
+        "term": "factor(batch)",
+        "role": "batch",
+        "text": "Batch: adjusts for differences between the batch levels",
+        "status": "kept"
+      },
+      {
+        "term": "factor(src_batch)",
+        "role": "batch",
+        "text": "Batch: adjusts for differences between the src_batch levels",
+        "status": "dropped"
+      },
+      {
+        "term": "condition",
+        "role": "target",
+        "text": "Target: the difference between the groups (your primary contrast)",
+        "status": "kept"
+      }
+    ],
+    "executable": {
+      "formula": "~ factor(batch) + condition",
+      "reduced": "~ factor(batch)",
+      "n_columns": 4,
+      "rank": 4,
+      "excluded": [
+        {
+          "term": "factor(src_batch)",
+          "status": "dropped",
+          "n_columns": 2,
+          "kept_columns": 0,
+          "reason": "its columns can be written from the terms before it"
+        }
+      ],
+      "added": [],
+      "target_df": 1,
+      "changed": true
+    },
+    "table": [
+      {
+        "id": "family",
+        "title": "Model family",
+        "question": "Is the model an NB GLM, the one steps 5 to 7 fit?",
+        "status": "pass",
+        "summary": "NB GLM, recommended by the model in step 3: the model steps 5 to 7 fit.",
+        "details": [],
+        "actions": []
+      },
+      {
+        "id": "samples",
+        "title": "Samples and variables",
+        "question": "Are the needed variables there and complete, and do the samples match?",
+        "status": "pass",
+        "summary": "9 samples in the matrix · 9 metadata rows · 6 analysed",
+        "details": [
+          "The formula uses batch, condition, src_batch. None of them has a missing value.",
+          "The analysis is limited to condition = aged_control, aged_Ri: 6 of the 9 samples that have a metadata row."
+        ],
+        "actions": []
+      },
+      {
+        "id": "structure",
+        "title": "Design structure",
+        "question": "Do the real combinations of group, time, subject and batch support the design?",
+        "status": "pass",
+        "summary": "condition: aged_Ri 3, aged_control 3.",
+        "details": [],
+        "actions": []
+      },
+      {
+        "id": "rank",
+        "title": "Matrix full rank",
+        "question": "Are any terms redundant or completely confounded with each other?",
+        "status": "handled",
+        "summary": "2 of 6 columns are redundant and are excluded from the model that is run; 4 columns remain.",
+        "details": [
+          "factor(src_batch): its columns can be written from the terms before it"
+        ],
+        "actions": []
+      },
+      {
+        "id": "df",
+        "title": "Residual degrees of freedom",
+        "question": "Are there too many parameters for the number of samples?",
+        "status": "note",
+        "summary": "6 samples − rank 4 = 2 residual degrees of freedom.",
+        "details": [
+          "The model uses more than half of the samples' degrees of freedom."
+        ],
+        "actions": []
+      },
+      {
+        "id": "target",
+        "title": "Target estimability",
+        "question": "Can the model answer your primary contrast?",
+        "status": "pass",
+        "summary": "condition: all 1 column(s) can be estimated; a test of it has 1 degree(s) of freedom.",
+        "details": [],
+        "actions": []
+      }
+    ]
+  }
+}

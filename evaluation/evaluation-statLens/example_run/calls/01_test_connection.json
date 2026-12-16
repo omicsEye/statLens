@@ -1,0 +1,82 @@
+{
+ "record": {
+  "n": 1,
+  "call": "test_connection",
+  "started_utc": "2026-10-21T19:33:11+00:00",
+  "app_max_tokens": 2048,
+  "app_temperature": 0.0,
+  "prompt_chars": {
+   "user": 30
+  },
+  "ended_utc": "2026-10-21T19:33:12+00:00",
+  "seconds": 1.02,
+  "status": 200,
+  "retries": 0,
+  "attempts": [],
+  "finish_reason": "stop",
+  "reply_chars": 2,
+  "tokens": {
+   "input_uncached": 37,
+   "input_cached": 0,
+   "cache_write_5m": 0,
+   "cache_write_1h": 0,
+   "output": 12,
+   "reasoning": 10,
+   "prompt_total": 37
+  },
+  "cost_usd": 1.275e-05,
+  "cost_basis": "price_table:standard",
+  "model_returned": "deepseek-flash",
+  "service_tier": null
+ },
+ "request_from_app": {
+  "model": "deepseek-flash",
+  "messages": [
+   {
+    "role": "user",
+    "content": "reply with the single word: ok"
+   }
+  ],
+  "temperature": 0.0,
+  "max_tokens": 2048
+ },
+ "request_sent": {
+  "url": "https://api.deepseek.com/chat/completions",
+  "changes": {},
+  "model": "deepseek-flash",
+  "temperature": 0.0,
+  "max_tokens": 2048
+ },
+ "reply": {
+  "id": "5ae12f84-a68e-4919-9300-2786e125115e",
+  "object": "chat.completion",
+  "created": 1792611191,
+  "model": "deepseek-flash",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "ok",
+     "reasoning_content": "The user wants a single word: \"ok\"."
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 37,
+   "completion_tokens": 12,
+   "total_tokens": 49,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 10
+   },
+   "prompt_cache_hit_tokens": 0,
+   "prompt_cache_miss_tokens": 37
+  },
+  "system_fingerprint": "e72d3c7f663d3e1383b00b3884cb4501"
+ }
+}

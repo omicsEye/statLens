@@ -1,0 +1,106 @@
+model,condition,feature_type,tasks,accuracy
+gpt-5.5,statLens,RNA-seq,57,98.2
+gpt-5.5,statLens,Metabolomics,24,93.6
+gpt-5.5,statLens,Proteomics,7,81.0
+gpt-5.5,statLens,Microbiome (amplicon),7,100.0
+gpt-5.5,statLens,Other,7,81.9
+gpt-5.5,autonomous_agent,RNA-seq,57,99.9
+gpt-5.5,autonomous_agent,Metabolomics,24,100.0
+gpt-5.5,autonomous_agent,Proteomics,7,99.0
+gpt-5.5,autonomous_agent,Microbiome (amplicon),7,95.2
+gpt-5.5,autonomous_agent,Other,7,100.0
+gpt-5.5,LLM_only,RNA-seq,57,39.6
+gpt-5.5,LLM_only,Metabolomics,24,30.6
+gpt-5.5,LLM_only,Proteomics,7,39.0
+gpt-5.5,LLM_only,Microbiome (amplicon),7,28.6
+gpt-5.5,LLM_only,Other,7,31.4
+deepseek-v4.1-flash,statLens,RNA-seq,57,97.2
+deepseek-v4.1-flash,statLens,Metabolomics,24,92.8
+deepseek-v4.1-flash,statLens,Proteomics,7,81.0
+deepseek-v4.1-flash,statLens,Microbiome (amplicon),7,98.1
+deepseek-v4.1-flash,statLens,Other,7,82.9
+deepseek-v4.1-flash,autonomous_agent,RNA-seq,57,99.6
+deepseek-v4.1-flash,autonomous_agent,Metabolomics,24,98.9
+deepseek-v4.1-flash,autonomous_agent,Proteomics,7,100.0
+deepseek-v4.1-flash,autonomous_agent,Microbiome (amplicon),7,92.4
+deepseek-v4.1-flash,autonomous_agent,Other,7,98.1
+deepseek-v4.1-flash,LLM_only,RNA-seq,57,54.9
+deepseek-v4.1-flash,LLM_only,Metabolomics,24,31.4
+deepseek-v4.1-flash,LLM_only,Proteomics,7,34.3
+deepseek-v4.1-flash,LLM_only,Microbiome (amplicon),7,48.6
+deepseek-v4.1-flash,LLM_only,Other,7,44.8
+claude-haiku-5.5,statLens,RNA-seq,57,97.5
+claude-haiku-5.5,statLens,Metabolomics,24,93.9
+claude-haiku-5.5,statLens,Proteomics,7,81.9
+claude-haiku-5.5,statLens,Microbiome (amplicon),7,98.1
+claude-haiku-5.5,statLens,Other,7,84.8
+claude-haiku-5.5,autonomous_agent,RNA-seq,57,99.6
+claude-haiku-5.5,autonomous_agent,Metabolomics,24,94.4
+claude-haiku-5.5,autonomous_agent,Proteomics,7,95.2
+claude-haiku-5.5,autonomous_agent,Microbiome (amplicon),7,95.2
+claude-haiku-5.5,autonomous_agent,Other,7,95.2
+claude-haiku-5.5,LLM_only,RNA-seq,57,43.3
+claude-haiku-5.5,LLM_only,Metabolomics,24,41.1
+claude-haiku-5.5,LLM_only,Proteomics,7,44.8
+claude-haiku-5.5,LLM_only,Microbiome (amplicon),7,35.2
+claude-haiku-5.5,LLM_only,Other,7,43.8
+gemma-4-26b-a4b-vertex,statLens,RNA-seq,57,97.4
+gemma-4-26b-a4b-vertex,statLens,Metabolomics,24,94.7
+gemma-4-26b-a4b-vertex,statLens,Proteomics,7,81.9
+gemma-4-26b-a4b-vertex,statLens,Microbiome (amplicon),7,88.6
+gemma-4-26b-a4b-vertex,statLens,Other,7,80.0
+gemma-4-26b-a4b-vertex,autonomous_agent,RNA-seq,57,98.0
+gemma-4-26b-a4b-vertex,autonomous_agent,Metabolomics,24,84.4
+gemma-4-26b-a4b-vertex,autonomous_agent,Proteomics,7,81.0
+gemma-4-26b-a4b-vertex,autonomous_agent,Microbiome (amplicon),7,84.8
+gemma-4-26b-a4b-vertex,autonomous_agent,Other,7,89.5
+gemma-4-26b-a4b-vertex,LLM_only,RNA-seq,57,17.9
+gemma-4-26b-a4b-vertex,LLM_only,Metabolomics,24,20.0
+gemma-4-26b-a4b-vertex,LLM_only,Proteomics,7,15.2
+gemma-4-26b-a4b-vertex,LLM_only,Microbiome (amplicon),7,7.6
+gemma-4-26b-a4b-vertex,LLM_only,Other,7,18.1
+qwen3.5-9b,statLens,RNA-seq,57,97.0
+qwen3.5-9b,statLens,Metabolomics,24,94.4
+qwen3.5-9b,statLens,Proteomics,7,81.0
+qwen3.5-9b,statLens,Microbiome (amplicon),7,98.1
+qwen3.5-9b,statLens,Other,7,82.9
+qwen3.5-9b,autonomous_agent,RNA-seq,57,95.6
+qwen3.5-9b,autonomous_agent,Metabolomics,24,81.7
+qwen3.5-9b,autonomous_agent,Proteomics,7,75.2
+qwen3.5-9b,autonomous_agent,Microbiome (amplicon),7,86.7
+qwen3.5-9b,autonomous_agent,Other,7,80.0
+qwen3.5-9b,LLM_only,RNA-seq,57,54.4
+qwen3.5-9b,LLM_only,Metabolomics,24,21.9
+qwen3.5-9b,LLM_only,Proteomics,7,29.5
+qwen3.5-9b,LLM_only,Microbiome (amplicon),7,41.9
+qwen3.5-9b,LLM_only,Other,7,43.8
+phi-4,statLens,RNA-seq,57,97.7
+phi-4,statLens,Metabolomics,24,93.9
+phi-4,statLens,Proteomics,7,76.2
+phi-4,statLens,Microbiome (amplicon),7,88.6
+phi-4,statLens,Other,7,82.9
+phi-4,autonomous_agent,RNA-seq,57,90.8
+phi-4,autonomous_agent,Metabolomics,24,76.7
+phi-4,autonomous_agent,Proteomics,7,71.4
+phi-4,autonomous_agent,Microbiome (amplicon),7,79.0
+phi-4,autonomous_agent,Other,7,72.4
+phi-4,LLM_only,RNA-seq,57,47.6
+phi-4,LLM_only,Metabolomics,24,21.7
+phi-4,LLM_only,Proteomics,7,33.3
+phi-4,LLM_only,Microbiome (amplicon),7,37.1
+phi-4,LLM_only,Other,7,38.1
+gemma-3-12b,statLens,RNA-seq,57,96.4
+gemma-3-12b,statLens,Metabolomics,24,91.4
+gemma-3-12b,statLens,Proteomics,7,81.0
+gemma-3-12b,statLens,Microbiome (amplicon),7,88.6
+gemma-3-12b,statLens,Other,7,80.0
+gemma-3-12b,autonomous_agent,RNA-seq,57,67.5
+gemma-3-12b,autonomous_agent,Metabolomics,24,53.6
+gemma-3-12b,autonomous_agent,Proteomics,7,46.7
+gemma-3-12b,autonomous_agent,Microbiome (amplicon),7,41.0
+gemma-3-12b,autonomous_agent,Other,7,34.3
+gemma-3-12b,LLM_only,RNA-seq,57,42.3
+gemma-3-12b,LLM_only,Metabolomics,24,37.2
+gemma-3-12b,LLM_only,Proteomics,7,40.0
+gemma-3-12b,LLM_only,Microbiome (amplicon),7,30.5
+gemma-3-12b,LLM_only,Other,7,41.9

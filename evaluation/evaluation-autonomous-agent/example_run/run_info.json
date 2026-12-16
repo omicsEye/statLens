@@ -1,0 +1,59 @@
+{
+ "system": "deepseek-v4.1-flash",
+ "task_id": "GSE233985",
+ "rep": 1,
+ "started_utc": "2026-10-20T04:00:00+00:00",
+ "protocol": "tools",
+ "model_settings": {
+  "provider": "openai",
+  "base_url": "https://api.deepseek.com",
+  "model": "deepseek-flash",
+  "api_key_env": "DEEPSEEK_API_KEY",
+  "temperature": 1.0,
+  "tool_choice": "auto",
+  "max_tokens": 8192,
+  "send_reasoning_content": true,
+  "pricing": {
+   "input": 0.15,
+   "cached_input": 0.003,
+   "output": 0.6,
+   "peak": {
+    "weekdays": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "windows_utc": [
+     "01:00-04:00",
+     "06:00-10:00"
+    ],
+    "input": 0.3,
+    "cached_input": 0.006,
+    "output": 1.2
+   },
+   "source": "https://api-docs.deepseek.com/quick_start/pricing (off-peak rates; peak 01:00-04:00 and 06:00-10:00 UTC Monday to Friday, Chinese public holidays off-peak)",
+   "checked": "2026-10-19"
+  },
+  "_note": "deepseek-flash is DeepSeek-V4.1-Flash-1017 on DeepSeek's pricing page (2026-10-19); the legacy name deepseek-v4-flash (arm A) is now served by the same model. It thinks by default, and in thinking mode the API refuses tool_choice \"required\" (preflight 2026-10-19: HTTP 400 'Thinking mode does not support this tool_choice'), so tool_choice is auto, as for Claude: a reply without a tool call gets the reminder to use the tools. Its reasoning_content is sent back with the next request (send_reasoning_content)."
+ },
+ "max_steps": 30,
+ "max_minutes": 90,
+ "exec_timeout": 600,
+ "sandbox": true,
+ "bank_version": "2026-10-19",
+ "prompts": {
+  "system_prompt.txt": "0b097bd4d941dc41",
+  "task_prompt.md": "30ce750735528f09",
+  "text_protocol.md": "bac62f88474d4f06"
+ },
+ "inputs": {
+  "omics_feature_matrix.tsv": "630b18c87babd9b8",
+  "metadata.tsv": "54c36b80f882f94c",
+  "study_description.txt": "4d507a245b747593"
+ },
+ "python": "3.12.10",
+ "r": "R version 4.4.3 (2025-02-28)",
+ "platform": "macOS-26.5.2-arm64-arm-64bit"
+}

@@ -1,0 +1,6 @@
+model,task,rep,omics,outcome,qid,gold,chosen,role,tag,strict,lenient,answered,refused,no_match,app_said,why
+deepseek-v4.1-flash,GSE233985,1,rna_seq,reached_step5,Q1,counts,counts,gold,,1,1,1,0,0,value unit: Raw counts · log scale: Linear,
+deepseek-v4.1-flash,GSE233985,1,rna_seq,reached_step5,Q2,nb,nb,gold,,1,1,1,0,0,NB GLM (llm); scale: the raw gene-level counts as they are (whole numbers),
+deepseek-v4.1-flash,GSE233985,1,rna_seq,reached_step5,Q3,BG,BG,gold,,1,1,1,0,0,BG (derived),
+deepseek-v4.1-flash,GSE233985,1,rna_seq,reached_step5,Q4,IND,IND,gold,,1,1,1,0,0,IND,
+deepseek-v4.1-flash,GSE233985,1,rna_seq,reached_step5,Q5,f0,,no_match,no_matching_option,0,0,0,0,1,"~ factor(batch) + factor(src_batch) + condition, Wald: aged_Ri vs aged_control (condition)",no option has this formula and test

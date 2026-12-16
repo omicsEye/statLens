@@ -1,0 +1,108 @@
+{
+  "analysis_parameters": [
+    {
+      "box": "Model matrix",
+      "information": "Raw counts matrix",
+      "code_parameter": "countData",
+      "value": "counts",
+      "field_provenance": "derived"
+    },
+    {
+      "box": "Model matrix",
+      "information": "Sample metadata",
+      "code_parameter": "colData",
+      "value": "metadata",
+      "field_provenance": "derived"
+    },
+    {
+      "box": "Model design",
+      "information": "Input design formula",
+      "code_parameter": "(input formula)",
+      "value": "~ factor(batch) + factor(src_batch) + condition",
+      "field_provenance": "derived"
+    },
+    {
+      "box": "Model design",
+      "information": "Executable design formula",
+      "code_parameter": "design",
+      "value": "~ factor(batch) + condition",
+      "field_provenance": "derived"
+    },
+    {
+      "box": "Model matrix",
+      "information": "Variables excluded",
+      "code_parameter": "(excluded)",
+      "value": "factor(src_batch)",
+      "field_provenance": "derived",
+      "items": [
+        {
+          "name": "factor(src_batch)",
+          "details": {
+            "Reason": "its columns can be written from the terms before it",
+            "Role in your formula": "Batch: adjusts for differences between the src_batch levels",
+            "Columns": "2 of 2 are excluded.",
+            "Effect": "The fit and the tests are the same with or without it."
+          }
+        }
+      ]
+    },
+    {
+      "box": "Model matrix",
+      "information": "Variables added",
+      "code_parameter": "(added)",
+      "value": "none",
+      "field_provenance": "derived",
+      "items": []
+    },
+    {
+      "box": "Test & parameters",
+      "information": "Test",
+      "code_parameter": "test",
+      "value": "Wald",
+      "field_provenance": "default"
+    },
+    {
+      "box": "Test & parameters",
+      "information": "Contrast (Wald)",
+      "code_parameter": "contrast",
+      "value": "c(\"condition\", \"aged_Ri\", \"aged_control\")",
+      "field_provenance": "derived"
+    },
+    {
+      "box": "Test & parameters",
+      "information": "Reduced model (LRT)",
+      "code_parameter": "reduced",
+      "value": null,
+      "field_provenance": "not used"
+    },
+    {
+      "box": "Test & parameters",
+      "information": "Size-factor method",
+      "code_parameter": "sfType",
+      "value": "ratio",
+      "field_provenance": "default"
+    },
+    {
+      "box": "Test & parameters",
+      "information": "Dispersion trend fit",
+      "code_parameter": "fitType",
+      "value": "parametric",
+      "field_provenance": "default"
+    },
+    {
+      "box": "Test & parameters",
+      "information": "Multiple-testing correction",
+      "code_parameter": "pAdjustMethod",
+      "value": "BH",
+      "field_provenance": "default"
+    },
+    {
+      "box": "Test & parameters",
+      "information": "Significance level",
+      "code_parameter": "alpha",
+      "value": "0.05",
+      "field_provenance": "default"
+    }
+  ],
+  "problems": []
+}

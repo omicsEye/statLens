@@ -1,0 +1,35 @@
+GEO accession GSE326073 — Androgen Excess Uncouples Circulating and Hepatic Lipid Homeostasis in Females on a High-Calorie Diet (PMID 41921854).
+
+The study asks how high androgen levels in females affect lipid handling in the liver. Female mice fed a Western Diet were given dihydrotestosterone (DHT) or vehicle. DHT lowered triglyceride in the liver but raised triglyceride in the blood, and it did so without needing the androgen receptor in liver cells. The liver's gene expression shifted toward the pattern usually seen in males, which the authors link to growth hormone (GH)-STAT5 signalling; one of the genes turned down was the fatty acid transporter Cd36. This dataset holds the liver RNA-seq from the DHT and vehicle mice on the Western Diet.
+
+Biological question: How does DHT treatment change the hepatic transcriptome of female mice on a Western Diet compared with vehicle treatment?
+
+Primary comparison: DHT versus Veh livers from female mice on a Western Diet (reference level: Veh).
+
+Analysis subset: The represented matrix is the RNA-Seq normalized expression table of 8 female mouse livers (4 Veh, 4 DHT) on a Western Diet for 8.5 weeks, sequenced on Illumina NovaSeq 6000, corresponding to the depositors' western diet liver RNA-seq experiment, based on the tissue, treatment, and genotype (WT) annotations and the sample titles (WD 8.5 weeks liver); the regular chow diet experiments, the hepatic androgen receptor experiments, the continuous GH infusion experiments, and the other multiomics, fatty acid uptake, and VLDL-TG secretion measurements are not represented. The treatment annotation duplicates the group column and genotype is constant (WT). Sample and feature counts in the abstract (8 samples, 14371 features) agree with the files.
+
+Measurement: the GEO supplementary table holds DESeq2 normalized counts. Dividing out one size factor per sample recovers raw integer featureCounts exactly (max deviation 3.4e-04); the implied size factors equal DESeq2 median-of-ratios factors on these genes. This analysis uses the recovered raw counts.
+
+Depositor data processing (GEO):
+- RNA-seq reads were trimmed for adapters and low-quality bases using Trimmomatic, aligned to the Ensembl reference genome with STAR, and gene counts were generated using featureCounts from the Subread package.
+- Differential gene expression was then analyzed using DESeq2 with the Wald test.
+- Assembly: GRCm39.
+- Supplementary files format and content: .csv and normalized counts.
+
+Article notes:
+- Mice: Ar floxed (control genotype) females on a western diet for 8.5 weeks, treated with DHT or vehicle; RNA-seq N = 4 per group.
+- All genes with adj P value < 0.05 (N = 1,568) were used in downstream pathway analysis; no fold-change cutoff is stated.
+- Named changes: female-biased Fmo3, Cyp2b13, Sult3a1, Sult2a2, A1bg, Cyp3a44 suppressed; male-biased Mup, Cyp4a12a, Hsd3b, Serpina1e induced; qRT-PCR validated Cd36 down, Ces3b and Slco1a1 up.
+
+## Study summary
+
+High androgen levels occur in polycystic ovary syndrome and congenital adrenal hyperplasia, and with gender-affirming hormone therapy. They are known to impair glucose control, but earlier reports on their effect on liver lipids disagree. The authors gave DHT or vehicle to female mice matched for age and weight.
+
+- On regular chow, DHT changed neither liver nor blood lipid levels.
+- On a Western Diet, DHT reduced triglyceride build-up in the liver, so the mice were protected from fatty liver disease (MASLD), while blood triglyceride rose further.
+- Insulin-Akt signalling in the liver was unchanged, and the effects remained when the androgen receptor was removed from liver cells.
+- Across several omics layers, DHT moved liver gene expression toward the male pattern, which depends on growth hormone being released in pulses and acting through STAT5. STAT5 activation rose, Cd36 fell, and the liver took up less fatty acid even though free fatty acids in the blood were higher.
+- DHT also increased the liver's secretion of VLDL triglyceride and changed the fatty acid composition of the liver.
+- Giving growth hormone continuously, as in the female secretion pattern, reduced STAT5 activation, brought Cd36 back up and reversed these changes.
+
+The authors conclude that androgen excess acts on liver lipids through growth hormone, not through the liver androgen receptor. In these mice it worsens glucose control and increases fat breakdown, while the liver stores less fat but secretes more triglyceride. The depositors describe the GEO series as RNA-seq of livers from female mice on a Western Diet.

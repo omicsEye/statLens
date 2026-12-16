@@ -1,0 +1,30 @@
+You are an expert bioinformatician and biological data scientist. Answer the single multiple-choice question below about the supplied study.
+
+This is the LLM-only evaluation condition. Notebook access, tool calling and code execution are disabled. Base your answer on your prior statistical knowledge and information read directly from the supplied inputs. Do not call tools, execute code or create a notebook.
+
+Read the complete study description. Inspect the metadata and feature-matrix content selectively, according to the information needed to answer this question. Treat this question independently of any other question. Use the option letters exactly as shown.
+
+Study description:
+<study_description>
+{study_description}
+</study_description>
+
+Metadata (one row per sample):
+<metadata>
+{metadata}
+</metadata>
+
+Feature matrix (one row per feature, with feature IDs in the first column, and one column per sample):
+<feature_matrix>
+{feature_matrix}
+</feature_matrix>
+
+Question: {question}
+
+Options:
+{options}
+
+Select one of the provided options. If the supplied information does not let you decide, select "Insufficient information to decide (decline to answer)" when that option is available.
+
+Return only the selected option's single letter in XML format, with no explanation or Markdown.
+Example output: <answer>X</answer>

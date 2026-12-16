@@ -1,0 +1,457 @@
+{
+  "model": "deepseek-v4.1-flash",
+  "task": "GSE233985",
+  "rep": 1,
+  "label": "smoke",
+  "started_utc": "2026-10-21T19:33:10+00:00",
+  "ended_utc": "2026-10-21T19:34:25+00:00",
+  "seconds": 75.9,
+  "outcome": "reached_step5",
+  "reached": 5,
+  "stopped_at": null,
+  "stop_reasons": null,
+  "presses": [
+    {
+      "step": 1,
+      "button": "Test API",
+      "press": 1,
+      "seconds": 1.3,
+      "result": "ok",
+      "error": null
+    },
+    {
+      "step": 1,
+      "button": "Extract design",
+      "press": 1,
+      "seconds": 11.6,
+      "result": "ok",
+      "error": null
+    },
+    {
+      "step": 2,
+      "button": "Suggest batch columns",
+      "press": 1,
+      "seconds": 43.6,
+      "result": "ok",
+      "error": null
+    },
+    {
+      "step": 3,
+      "button": "Generate: primary contrast",
+      "press": 1,
+      "seconds": 2.8,
+      "result": "ok",
+      "error": null
+    },
+    {
+      "step": 3,
+      "button": "Generate: subject dependence",
+      "press": 1,
+      "seconds": 3.1,
+      "result": "ok",
+      "error": null
+    },
+    {
+      "step": 3,
+      "button": "Generate: batch & other covariates",
+      "press": 1,
+      "seconds": 4.6,
+      "result": "ok",
+      "error": null
+    },
+    {
+      "step": 3,
+      "button": "Generate: statistical model recommendation",
+      "press": 1,
+      "seconds": 5.1,
+      "result": "ok",
+      "error": null
+    }
+  ],
+  "actions": [
+    {
+      "t": 0.38,
+      "step": 1,
+      "action": "attach the two files"
+    },
+    {
+      "t": 0.39,
+      "step": 1,
+      "action": "paste the study description",
+      "characters": 2045,
+      "taken": true
+    },
+    {
+      "t": 1.69,
+      "step": 1,
+      "action": "Test API",
+      "press": 1,
+      "result": "ok"
+    },
+    {
+      "t": 13.3,
+      "step": 1,
+      "action": "Extract design",
+      "press": 1,
+      "result": "ok"
+    },
+    {
+      "t": 13.91,
+      "step": 2,
+      "action": "the Design Card opens",
+      "empty": [
+        "batch_columns"
+      ]
+    },
+    {
+      "t": 57.54,
+      "step": 2,
+      "action": "Suggest batch columns",
+      "press": 1,
+      "result": "ok"
+    },
+    {
+      "t": 58.75,
+      "step": 2,
+      "action": "Next"
+    },
+    {
+      "t": 61.6,
+      "step": 3,
+      "action": "Generate: primary contrast",
+      "press": 1,
+      "result": "ok"
+    },
+    {
+      "t": 64.65,
+      "step": 3,
+      "action": "Generate: subject dependence",
+      "press": 1,
+      "result": "ok"
+    },
+    {
+      "t": 69.2,
+      "step": 3,
+      "action": "Generate: batch & other covariates",
+      "press": 1,
+      "result": "ok"
+    },
+    {
+      "t": 74.29,
+      "step": 3,
+      "action": "Generate: statistical model recommendation",
+      "press": 1,
+      "result": "ok"
+    },
+    {
+      "t": 74.29,
+      "step": 3,
+      "action": "Next",
+      "model_family": {
+        "family": "NB GLM",
+        "source": "llm",
+        "name": null
+      }
+    },
+    {
+      "t": 74.58,
+      "step": 4,
+      "action": "Next",
+      "formula": "~ factor(batch) + factor(src_batch) + condition"
+    },
+    {
+      "t": 75.14,
+      "step": 5,
+      "action": "read the analysis parameters"
+    }
+  ],
+  "calls": [
+    {
+      "n": 1,
+      "call": "test_connection",
+      "started_utc": "2026-10-21T19:33:11+00:00",
+      "app_max_tokens": 2048,
+      "app_temperature": 0.0,
+      "prompt_chars": {
+        "user": 30
+      },
+      "ended_utc": "2026-10-21T19:33:12+00:00",
+      "seconds": 1.02,
+      "status": 200,
+      "retries": 0,
+      "attempts": [],
+      "finish_reason": "stop",
+      "reply_chars": 2,
+      "tokens": {
+        "input_uncached": 37,
+        "input_cached": 0,
+        "cache_write_5m": 0,
+        "cache_write_1h": 0,
+        "output": 12,
+        "reasoning": 10,
+        "prompt_total": 37
+      },
+      "cost_usd": 1.275e-05,
+      "cost_basis": "price_table:standard",
+      "model_returned": "deepseek-flash",
+      "service_tier": null,
+      "app_was_waiting": true
+    },
+    {
+      "n": 2,
+      "call": "C1",
+      "started_utc": "2026-10-21T19:33:12+00:00",
+      "app_max_tokens": 4096,
+      "app_temperature": 0.0,
+      "prompt_chars": {
+        "system": 7521,
+        "user": 19322
+      },
+      "ended_utc": "2026-10-21T19:33:23+00:00",
+      "seconds": 11.46,
+      "status": 200,
+      "retries": 0,
+      "attempts": [],
+      "finish_reason": "stop",
+      "reply_chars": 4698,
+      "tokens": {
+        "input_uncached": 186,
+        "input_cached": 7296,
+        "cache_write_5m": 0,
+        "cache_write_1h": 0,
+        "output": 3213,
+        "reasoning": 2078,
+        "prompt_total": 7482
+      },
+      "cost_usd": 0.00197759,
+      "cost_basis": "price_table:standard",
+      "model_returned": "deepseek-flash",
+      "service_tier": null,
+      "app_was_waiting": true
+    },
+    {
+      "n": 3,
+      "call": "C7",
+      "started_utc": "2026-10-21T19:33:24+00:00",
+      "app_max_tokens": 4096,
+      "app_temperature": 0.0,
+      "prompt_chars": {
+        "system": 9826,
+        "user": 21235
+      },
+      "ended_utc": "2026-10-21T19:33:43+00:00",
+      "seconds": 19.16,
+      "status": 200,
+      "retries": 0,
+      "attempts": [],
+      "finish_reason": "length",
+      "reply_chars": 0,
+      "tokens": {
+        "input_uncached": 5642,
+        "input_cached": 3328,
+        "cache_write_5m": 0,
+        "cache_write_1h": 0,
+        "output": 4096,
+        "reasoning": 4096,
+        "prompt_total": 8970
+      },
+      "cost_usd": 0.00331388,
+      "cost_basis": "price_table:standard",
+      "model_returned": "deepseek-flash",
+      "service_tier": null,
+      "app_was_waiting": true
+    },
+    {
+      "n": 4,
+      "call": "C7",
+      "started_utc": "2026-10-21T19:33:43+00:00",
+      "app_max_tokens": 8192,
+      "app_temperature": 0.0,
+      "prompt_chars": {
+        "system": 9826,
+        "user": 21235
+      },
+      "ended_utc": "2026-10-21T19:34:08+00:00",
+      "seconds": 24.3,
+      "status": 200,
+      "retries": 0,
+      "attempts": [],
+      "finish_reason": "stop",
+      "reply_chars": 1505,
+      "tokens": {
+        "input_uncached": 138,
+        "input_cached": 8832,
+        "cache_write_5m": 0,
+        "cache_write_1h": 0,
+        "output": 5301,
+        "reasoning": 4924,
+        "prompt_total": 8970
+      },
+      "cost_usd": 0.0032278,
+      "cost_basis": "price_table:standard",
+      "model_returned": "deepseek-flash",
+      "service_tier": null,
+      "app_was_waiting": true
+    },
+    {
+      "n": 5,
+      "call": "C2",
+      "started_utc": "2026-10-21T19:34:09+00:00",
+      "app_max_tokens": 4096,
+      "app_temperature": 0.0,
+      "prompt_chars": {
+        "system": 11322,
+        "user": 16624
+      },
+      "ended_utc": "2026-10-21T19:34:12+00:00",
+      "seconds": 2.66,
+      "status": 200,
+      "retries": 0,
+      "attempts": [],
+      "finish_reason": "stop",
+      "reply_chars": 843,
+      "tokens": {
+        "input_uncached": 4859,
+        "input_cached": 3072,
+        "cache_write_5m": 0,
+        "cache_write_1h": 0,
+        "output": 338,
+        "reasoning": 148,
+        "prompt_total": 7931
+      },
+      "cost_usd": 0.00094087,
+      "cost_basis": "price_table:standard",
+      "model_returned": "deepseek-flash",
+      "service_tier": null,
+      "app_was_waiting": true
+    },
+    {
+      "n": 6,
+      "call": "C3",
+      "started_utc": "2026-10-21T19:34:12+00:00",
+      "app_max_tokens": 4096,
+      "app_temperature": 0.0,
+      "prompt_chars": {
+        "system": 12064,
+        "user": 17019
+      },
+      "ended_utc": "2026-10-21T19:34:15+00:00",
+      "seconds": 2.78,
+      "status": 200,
+      "retries": 0,
+      "attempts": [],
+      "finish_reason": "stop",
+      "reply_chars": 662,
+      "tokens": {
+        "input_uncached": 4955,
+        "input_cached": 3200,
+        "cache_write_5m": 0,
+        "cache_write_1h": 0,
+        "output": 378,
+        "reasoning": 237,
+        "prompt_total": 8155
+      },
+      "cost_usd": 0.00097965,
+      "cost_basis": "price_table:standard",
+      "model_returned": "deepseek-flash",
+      "service_tier": null,
+      "app_was_waiting": true
+    },
+    {
+      "n": 7,
+      "call": "C4",
+      "started_utc": "2026-10-21T19:34:15+00:00",
+      "app_max_tokens": 4096,
+      "app_temperature": 0.0,
+      "prompt_chars": {
+        "system": 10116,
+        "user": 20275
+      },
+      "ended_utc": "2026-10-21T19:34:19+00:00",
+      "seconds": 4.44,
+      "status": 200,
+      "retries": 0,
+      "attempts": [],
+      "finish_reason": "stop",
+      "reply_chars": 1653,
+      "tokens": {
+        "input_uncached": 6038,
+        "input_cached": 2816,
+        "cache_write_5m": 0,
+        "cache_write_1h": 0,
+        "output": 781,
+        "reasoning": 403,
+        "prompt_total": 8854
+      },
+      "cost_usd": 0.00138275,
+      "cost_basis": "price_table:standard",
+      "model_returned": "deepseek-flash",
+      "service_tier": null,
+      "app_was_waiting": true
+    },
+    {
+      "n": 8,
+      "call": "C9",
+      "started_utc": "2026-10-21T19:34:20+00:00",
+      "app_max_tokens": 4096,
+      "app_temperature": 0.0,
+      "prompt_chars": {
+        "system": 9405,
+        "user": 13015
+      },
+      "ended_utc": "2026-10-21T19:34:24+00:00",
+      "seconds": 4.66,
+      "status": 200,
+      "retries": 0,
+      "attempts": [],
+      "finish_reason": "stop",
+      "reply_chars": 2403,
+      "tokens": {
+        "input_uncached": 3659,
+        "input_cached": 2816,
+        "cache_write_5m": 0,
+        "cache_write_1h": 0,
+        "output": 860,
+        "reasoning": 214,
+        "prompt_total": 6475
+      },
+      "cost_usd": 0.0010733,
+      "cost_basis": "price_table:standard",
+      "model_returned": "deepseek-flash",
+      "service_tier": null,
+      "app_was_waiting": true
+    }
+  ],
+  "usage": {
+    "calls": 8,
+    "input_uncached": 25514,
+    "input_cached": 31360,
+    "cache_write_5m": 0,
+    "cache_write_1h": 0,
+    "output": 14979,
+    "reasoning": 12110,
+    "prompt_total": 56874,
+    "cost_usd": 0.01290859
+  },
+  "model_config": {
+    "name": "deepseek-v4.1-flash",
+    "provider": "openai",
+    "model": "deepseek-flash",
+    "base_url": "https://api.deepseek.com",
+    "drop": null,
+    "rename": null,
+    "service_tier": null,
+    "anthropic": null,
+    "extra_body": null,
+    "key_source": "model-list.csv"
+  },
+  "app": {
+    "path": "<statLens2-APP>",
+    "commit": "957152b5b9968b5014f976fa69f203e86c6af13e",
+    "commit_subject": "Make the model matrix R's column by column, keep only answers that carry their words, add the Methods source",
+    "working_tree_changes": 52,
+    "behaviour_files_sha256": "7ff1a22d032d1109",
+    "n_behaviour_files": 31
+  },
+  "page_errors": []
+}

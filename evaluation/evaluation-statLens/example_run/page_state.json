@@ -1,0 +1,189 @@
+{
+  "step": 2,
+  "sub": 4,
+  "max_sub": 4,
+  "problems": {
+    "step1": [],
+    "design_card": [],
+    "primary_contrast": [],
+    "subject_dependence": [],
+    "model_specification": [],
+    "analysis_parameters": []
+  },
+  "values": {
+    "sample_id_column": "sample_id",
+    "analysis_sample_range": "A specified subset",
+    "group_label_meanings": {
+      "aged_control": "aged cells without Ri",
+      "aged_Ri": "aged cells with Ri",
+      "young_control": "young cells without Ri"
+    },
+    "time_meaning_and_unit": null,
+    "comparison_group": "aged_Ri",
+    "reference_group": "aged_control",
+    "subset_definition": {
+      "column": "condition",
+      "values": [
+        "aged_control",
+        "aged_Ri"
+      ]
+    },
+    "biological_unit_id_column": null,
+    "sampling_relationship": null,
+    "batch_columns": [
+      "batch",
+      "src_batch"
+    ],
+    "batch_meanings": {
+      "batch": "The GEO code labelled 'sequencing batch' (1, 2, 3, and '1+3' for a young sample outside this subset), grouping the samples by the sequencing batch recorded in the archive.",
+      "src_batch": "The same sequencing-batch code as `batch`, carried in a second metadata column with identical values."
+    },
+    "relevant_variable_columns": [
+      "No other relevant variables"
+    ],
+    "variable_meanings": null,
+    "biological_system": "Long-term hematopoietic stem cells (LT-HSCs) sorted from the bone marrow of young (10-16 weeks old) and aged (>80 weeks old) C57BL/6 mice",
+    "biological_unit": "One cultured population of sorted LT-HSCs (one library)",
+    "main_condition_variable": "condition",
+    "time_variable": "No time variable",
+    "research_question": "Which genes are differentially expressed in aged LT-HSCs treated with the RhoA inhibitor (aged_Ri) compared with untreated aged LT-HSCs (aged_control)?",
+    "question_type": "A difference between groups",
+    "shared_biological_origin": "No",
+    "technical_replicate_status": "None",
+    "measurement_technology": "Bulk RNA-seq",
+    "feature_type": "Gene",
+    "value_unit": "Raw counts",
+    "log_scale": "Linear",
+    "other_processing": "Gene-level read-pair counts from featureCounts; multi-mapping reads were counted fractionally, so the counts were rounded to whole numbers."
+  },
+  "from_the_model": {
+    "biological_system": {
+      "evidence": "We studied long-term hematopoietic stem cells (LT-HSCs) sorted from the bone marrow of young (10-16 weeks old) and aged (>80 weeks old) C57BL/6 mice"
+    },
+    "biological_unit": {
+      "evidence": "Each sample is one cultured population of sorted LT-HSCs and one library"
+    },
+    "main_condition_variable": {
+      "evidence": "The three conditions, three samples each, are in the `condition` column: young_control (young cells without Ri), aged_control (aged cells without Ri) and aged_Ri (aged cells with Ri)."
+    },
+    "group_label_meanings": {
+      "evidence": "young_control (young cells without Ri), aged_control (aged cells without Ri) and aged_Ri (aged cells with Ri)"
+    },
+    "time_variable": {
+      "evidence": "The `time` column, copied in `age`, holds the donor age, not a sampling time: all samples were collected at the end of the 16-hour culture, so there is no time variable."
+    },
+    "research_question": {
+      "evidence": "Our question is which genes are differentially expressed in aged LT-HSCs treated with the RhoA inhibitor (aged_Ri) compared with untreated aged LT-HSCs (aged_control)."
+    },
+    "question_type": {
+      "evidence": "Our question is which genes are differentially expressed in aged LT-HSCs treated with the RhoA inhibitor (aged_Ri) compared with untreated aged LT-HSCs (aged_control)."
+    },
+    "comparison_group": {
+      "evidence": "differentially expressed in aged LT-HSCs treated with the RhoA inhibitor (aged_Ri) compared with untreated aged LT-HSCs (aged_control)"
+    },
+    "reference_group": {
+      "evidence": "compared with untreated aged LT-HSCs (aged_control)"
+    },
+    "analysis_sample_range": {
+      "evidence": "Only the six samples with `condition` aged_control or aged_Ri are part of this question; the young_control samples are not."
+    },
+    "subset_definition": {
+      "evidence": "Only the six samples with `condition` aged_control or aged_Ri are part of this question"
+    },
+    "shared_biological_origin": {
+      "evidence": "No mouse or sort identifiers are recorded, and no record links an aged control to a particular Ri-treated sample"
+    },
+    "technical_replicate_status": {
+      "evidence": "there are no technical replicates"
+    },
+    "relevant_variable_columns": {
+      "evidence": "No other variable matters to us; the remaining columns are annotations or constant."
+    },
+    "measurement_technology": {
+      "evidence": "These are bulk RNA-seq data from SMART-Seq v4 low-input libraries."
+    },
+    "feature_type": {
+      "evidence": "gene-level read-pair counts from featureCounts for protein-coding genes"
+    },
+    "value_unit": {
+      "evidence": "The matrix holds gene-level read-pair counts from featureCounts for protein-coding genes"
+    },
+    "log_scale": {
+      "evidence": "The matrix holds gene-level read-pair counts from featureCounts for protein-coding genes"
+    },
+    "other_processing": {
+      "evidence": "multi-mapping reads were counted fractionally, so the counts have been rounded to whole numbers"
+    },
+    "batch_columns": {
+      "proposed": true,
+      "basis": "batch: The column is named `batch` and the input states the GEO records label this code 'sequencing batch'; that the codes' practical correspondence is unexplained and that expression shows no clear grouping by them does not take the technical meaning away from the label. · src_batch: The input describes `src_batch` as the same GEO 'sequencing batch' code copied into another column, and its values (1, 2, 3) match `batch` exactly."
+    },
+    "batch_meanings": {
+      "proposed": true,
+      "basis": ""
+    }
+  },
+  "edited_by_user": [],
+  "study": {
+    "status": "ok",
+    "error": null
+  },
+  "suggest": {
+    "research_question": {
+      "status": "idle",
+      "note": null
+    },
+    "batch_columns": {
+      "status": "ok",
+      "note": "“group” is not for this step: it records only whether Ri was added — a copy of `treatment`, i.e. the treatment condition of 2.1, not a technical step.\n“treatment” is not for this step: it records whether the RhoA inhibitor was added, which is the experimental condition of the comparison itself, not a batch.\n“characteristics” is not for this step: A key-value annotation string that repeats the treatment and the sequencing batch and adds only constant attributes, so it is not a batch of its own.\n“time” was not offered to the model: it has a single value (“>80 weeks old”) in the analysed samples.\n“original_sample_id” was not offered to the model: it has a different text value in every analysed sample, like an identifier.\n“study_id” was not offered to the model: it has a single value (“GSE233985”) in the analysed samples.\n“organism” was not offered to the model: it has a single value (“Mus musculus”) in the analysed samples.\n“tissue” was not offered to the model: it has a single value (“Bone marrow”) in the analysed samples.\n“specimen” was not offered to the model: it has a single value (“Bone marrow”) in the analysed samples.\n“cell_type” was not offered to the model: it has a single value (“Hemtopoietic stem cells”) in the analysed samples.\n“age” was not offered to the model: it has a single value (“>80 weeks old”) in the analysed samples.\n“platform” was not offered to the model: it has a single value (“GPL21626”) in the analysed samples.\n“assay” was not offered to the model: it has a single value (“RNA-Seq”) in the analysed samples.\n“source_file” was not offered to the model: it has a single value (“GSE233985_series_matrix.txt.gz”) in the analysed samples.\n“title_short” was not offered to the model: it has a different text value in every analysed sample, like an identifier.\n“sample_description” was not offered to the model: it has a different text value in every analysed sample, like an identifier.\n“instrument” was not offered to the model: it has a single value (“NextSeq 550”) in the analysed samples.\n“strain” was not offered to the model: it has a single value (“C57BL/6”) in the analysed samples."
+    },
+    "relevant_variable_columns": {
+      "status": "idle",
+      "note": null
+    }
+  },
+  "axes": {
+    "status": "ok",
+    "error": null
+  },
+  "reasoning": {
+    "primary_review": {
+      "status": "idle",
+      "error": null
+    },
+    "subject_review": {
+      "status": "idle",
+      "error": null
+    },
+    "batch_covariates": {
+      "status": "idle",
+      "error": null
+    },
+    "model_recommendation": {
+      "status": "idle",
+      "error": null
+    }
+  },
+  "model_family": {
+    "family": "NB GLM",
+    "source": "llm",
+    "name": null
+  },
+  "model": {
+    "status": "ok",
+    "error": null,
+    "formula": "~ factor(batch) + factor(src_batch) + condition",
+    "proposed": "~ factor(batch) + factor(src_batch) + condition",
+    "checked": "~ factor(batch) + factor(src_batch) + condition"
+  },
+  "matrix_values": {
+    "status": "ok",
+    "n": 197451,
+    "decimals": 0,
+    "negatives": 0,
+    "missing": 0,
+    "not_numbers": 0,
+    "min": 0,
+    "max": 2663883
+  }
+}

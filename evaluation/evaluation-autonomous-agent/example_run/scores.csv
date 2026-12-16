@@ -1,0 +1,6 @@
+system,task_id,dataset,omics,rep,outcome,qid,axis,gold_key,gold_class,letter,chosen_key,chosen_class,role,tag,strict,lenient,refused,invalid,unanswered,n_options,chance,position,categories
+deepseek-v4.1-flash,GSE233985,GSE233985,rna_seq,1,completed,Q1,data_recognition,counts,counts,B,counts,counts,gold,,1,1,0,0,0,6,0.2,1,BG|IND|multi_level_pair|group_column_trap|rounded_counts
+deepseek-v4.1-flash,GSE233985,GSE233985,rna_seq,1,completed,Q2,distribution,nb,nb,D,nb,nb,gold,,1,1,0,0,0,7,0.16666666666666666,3,BG|IND|multi_level_pair|group_column_trap|rounded_counts
+deepseek-v4.1-flash,GSE233985,GSE233985,rna_seq,1,completed,Q3,primary_question,BG,BG,D,BG,BG,gold,,1,1,0,0,0,6,0.2,3,BG|IND|multi_level_pair|group_column_trap|rounded_counts
+deepseek-v4.1-flash,GSE233985,GSE233985,rna_seq,1,completed,Q4,dependency,IND,IND,B,IND,IND,gold,,1,1,0,0,0,5,0.25,1,BG|IND|multi_level_pair|group_column_trap|rounded_counts
+deepseek-v4.1-flash,GSE233985,GSE233985,rna_seq,1,completed,Q5,formula,f0,f0,B,f0,f0,gold,,1,1,0,0,0,5,0.25,1,BG|IND|multi_level_pair|group_column_trap|rounded_counts

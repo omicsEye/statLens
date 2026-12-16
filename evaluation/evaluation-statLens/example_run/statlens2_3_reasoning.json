@@ -1,0 +1,247 @@
+{
+  "reasoning": {
+    "strategy_method": "direct_prompting",
+    "primary_contrast": {
+      "decision": {
+        "source": "derived",
+        "primary_contrast": "BG",
+        "comparison": {
+          "variables": {
+            "group": "condition",
+            "time": null
+          },
+          "description": "“condition”: aged_Ri compared with the reference aged_control. Samples: the 6 samples with condition = aged_control, aged_Ri."
+        },
+        "null_hypothesis": {
+          "formal": "H0_i: β_Gi = 0",
+          "plain": "aged_Ri and aged_control have the same adjusted mean."
+        },
+        "alternative_hypothesis": {
+          "formal": "H1_i: β_Gi ≠ 0",
+          "plain": "Their adjusted means differ."
+        },
+        "complete": true,
+        "derived_label": "BG",
+        "reason": "“What the question compares” (2.2) is “A difference between groups”, and 2.2 names two groups to compare (aged_Ri against aged_control).",
+        "warnings": []
+      },
+      "reviewed": true,
+      "out_of_date": false,
+      "review": {
+        "verdict": "fits",
+        "explanation": "The label is BG because research_question asks for genes differentially expressed in aged_Ri versus aged_control, and question_type answers \"A difference between groups\", so no time structure is involved and the extra young_control level in the files correctly is not part of the question. The comparison matches the Design Card: group variable condition, aged_Ri compared with the reference aged_control, restricted to the 6 samples kept by subset_definition \"condition = aged_control, aged_Ri\" (FILE FACTS: 9 rows, 6 kept, condition levels aged_control 3 and aged_Ri 3). The hypotheses test the group coefficient block with reference aged_control and a two-sided alternative, as BG requires. The files carry the two group levels and six analysed samples that BG needs.",
+        "more_suitable": null,
+        "warnings": [],
+        "run": {
+          "prompt_version": "review-primary-contrast-prompt-1.1.0",
+          "model": "deepseek-flash",
+          "time_utc": "2026-10-21T19:34:12+00:00"
+        }
+      }
+    },
+    "subject_dependence": {
+      "decision": {
+        "source": "derived",
+        "subject_dependence": "IND",
+        "subject": {
+          "variable": null,
+          "description": "The Design card says no samples share a biological origin (2.3), so every analysed sample is independent."
+        },
+        "subject_term": {
+          "formal": "I_S = 0 (no subject term is included)",
+          "plain": "No subject term is included: every analysed sample is treated as independent."
+        },
+        "complete": true,
+        "derived_label": "IND",
+        "reason": "2.3 says the samples share no biological origin.",
+        "warnings": []
+      },
+      "reviewed": true,
+      "out_of_date": false,
+      "review": {
+        "verdict": "fits",
+        "explanation": "The label agrees with the Design Card's own words: shared_biological_origin is \"No\", technical_replicate_status is \"None\", and biological_unit is \"One cultured population of sorted LT-HSCs (one library)\", so each analysed sample is its own biological unit. The subject column is correctly null, since no subject-like column links samples and FILE FACTS show no repeated subject identifier among the 6 analysed samples. The description matches FILE FACTS (6 analysed samples from the aged_control and aged_Ri groups, none repeated) and the plain term correctly states that no subject term is included.",
+        "more_suitable": null,
+        "warnings": [],
+        "run": {
+          "prompt_version": "review-subject-dependence-prompt-1.0.0",
+          "model": "deepseek-flash",
+          "time_utc": "2026-10-21T19:34:15+00:00"
+        }
+      }
+    },
+    "batch_covariates": {
+      "batch_columns": [
+        "batch",
+        "src_batch"
+      ],
+      "other_covariates": [],
+      "reviewed": true,
+      "out_of_date": false,
+      "review": {
+        "batch": {
+          "selected": [
+            "batch",
+            "src_batch"
+          ],
+          "items": [
+            {
+              "column": "batch",
+              "verdict": "questionable",
+              "explanation": "The user's batch_meanings and the values (sequencing batch 1, 2, 3 within the aged_control/aged_Ri subset) describe a genuine technical process, so the role fits in principle. However, DESIGN CHECKS found 0 of 2 batch columns independent of the rest of the design, with batch level 3 represented by a single sample and the full matrix at rank 4 of 6, so this effect cannot be estimated independently here."
+            },
+            {
+              "column": "src_batch",
+              "verdict": "questionable",
+              "explanation": "Its values are identical to batch, as the user's own src_batch meaning states, so it records the same sequencing process and does not fit as an additional batch factor. DESIGN CHECKS likewise found 0 of 2 columns independent of the design and only one sample at level 3, so the term is not separately estimable."
+            }
+          ],
+          "summary": "The sequencing-batch role is biologically and technically sensible, but the two chosen columns carry exactly the same values and are redundant with each other. Together they leave a rank-deficient design (6 columns, rank 4, residual df 2) in which the batch effect cannot be separated from the condition contrast."
+        },
+        "covariates": {
+          "selected": [],
+          "items": [],
+          "summary": "Choosing no other relevant variables is plausible: in the analysed subset every remaining metadata column is constant (organism, tissue, strain, platform, instrument, assay, age/time), duplicates the group variable (treatment), or identifies the individual sample."
+        },
+        "possibly_missed": [],
+        "warnings": [],
+        "run": {
+          "prompt_version": "batch-covariates-prompt-1.0.0",
+          "model": "deepseek-flash",
+          "time_utc": "2026-10-21T19:34:19+00:00"
+        }
+      }
+    },
+    "model_recommendation": {
+      "model_family": {
+        "family": "NB GLM",
+        "name": null,
+        "source": "llm"
+      },
+      "generated": true,
+      "out_of_date": false,
+      "recommendation": {
+        "recommended": "NB GLM",
+        "name": null,
+        "link": "log",
+        "scale": "the raw gene-level counts as they are (whole numbers)",
+        "basis": "The matrix holds whole-number gene-level read-pair counts from featureCounts (rounded after fractional multi-mapping), with no decimals, no negative values, a minimum of 0 and a maximum of 2,663,883, and sample totals of 37.7M to 72.5M (max/min 1.92, cv 24.8%), which is the depth variation size factors are meant to absorb. The counts are clearly overdispersed for a Poisson model: the median variance over the Poisson variance rises with the mean from 1.13 (mean 0-1) through 3.82, 59.6 and 121 to 285 (mean above 1000), 96.0% of features exceed 1, and log variance on log mean has a slope of 1.59 (rank correlation 0.98). Counts with 27.3% zeros, 1,620 all-zero features and this mean-variance pattern fit the negative binomial mean + dispersion x mean^2 variance with a log link. The counts are not logged, normalized or batch-corrected, so they can be modelled as they are.",
+        "models": [
+          {
+            "model": "NB GLM",
+            "verdict": "suitable",
+            "reason": "Raw whole-number counts with a variance that climbs far faster than the mean (median variance/ Poisson from 1.13 to 285, slope 1.59, 96.0% of features above 1) are exactly what a negative binomial GLM with a log link and size factors describes."
+          },
+          {
+            "model": "Gaussian linear model",
+            "verdict": "questionable",
+            "reason": "The values are unlogged counts whose variance depends strongly on the mean, so normal errors of constant variance would only be defensible after a log-type transformation, which is not what the matrix holds now."
+          },
+          {
+            "model": "Poisson GLM",
+            "verdict": "not_suitable",
+            "reason": "A Poisson model fixes the variance equal to the mean, but the observed variance is 3.8 to 285 times the Poisson value across mean ranges, with 96.0% of features above 1."
+          },
+          {
+            "model": "Beta regression",
+            "verdict": "not_suitable",
+            "reason": "Beta regression needs proportions strictly between 0 and 1, and these values are counts with 35,996 exact zeros and 87,963 values above 1, up to 2,663,883."
+          },
+          {
+            "model": "Other",
+            "verdict": "not_suitable",
+            "reason": "No other model is needed, since the counts are neither zero-inflated beyond what an NB GLM absorbs (27.3% zeros, 1,620 all-zero features) nor bounded successes out of known totals.",
+            "name": null
+          }
+        ],
+        "analysis": {
+          "matches": true,
+          "text": "Steps 5 to 7 fit an NB GLM with DESeq2: the model recommended here."
+        },
+        "warnings": [],
+        "facts": {
+          "analysed_samples": 6,
+          "features": 21939,
+          "values": {
+            "n": 131634,
+            "missing": 0,
+            "not_numbers": 0,
+            "decimals": 0,
+            "below_0": 0,
+            "exactly_0": 35996,
+            "between_0_and_1": 0,
+            "exactly_1": 7675,
+            "above_1": 87963,
+            "min": 0,
+            "max": 2663883,
+            "whole_numbers_at_least_0": true
+          },
+          "zeros": {
+            "share_percent": 27.3,
+            "features_all_zero": 1620,
+            "features_zero_in_most": 5375
+          },
+          "sample_totals": {
+            "min": 37710000,
+            "median": 56380000,
+            "max": 72500000,
+            "max_over_min": 1.92,
+            "cv_percent": 24.8
+          },
+          "mean_variance": {
+            "columns": [
+              "condition"
+            ],
+            "cells": 2,
+            "samples": 6,
+            "features": 21939,
+            "scaled_by_totals": true,
+            "slope": 1.59,
+            "slope_features": 20319,
+            "rank_correlation": 0.98,
+            "variance_over_poisson": {
+              "by_mean": [
+                {
+                  "from": 0,
+                  "to": 1,
+                  "features": 3456,
+                  "median": 1.13
+                },
+                {
+                  "from": 1,
+                  "to": 10,
+                  "features": 3095,
+                  "median": 3.82
+                },
+                {
+                  "from": 10,
+                  "to": 100,
+                  "features": 2699,
+                  "median": 59.6
+                },
+                {
+                  "from": 100,
+                  "to": 1000,
+                  "features": 4769,
+                  "median": 121
+                },
+                {
+                  "from": 1000,
+                  "to": null,
+                  "features": 6300,
+                  "median": 285
+                }
+              ],
+              "above_1_percent": 96
+            }
+          }
+        },
+        "run": {
+          "prompt_version": "model-recommendation-prompt-1.0.0",
+          "model": "deepseek-flash",
+          "time_utc": "2026-10-21T19:34:24+00:00"
+        }
+      }
+    }
+  }
+}
