@@ -24,7 +24,7 @@ On 102 benchmark tasks from 74 datasets across six omics modalities:
 
 ## How statLens works
 
-statLens takes three inputs: a study description that includes the scientific hypothesis, a sample metadata table and an omics feature matrix. It works in seven steps across three modules. After each module the researcher can comment on and edit the intermediate output before continuing.
+statLens takes three inputs: a study description that includes the scientific hypothesis, a sample metadata table and an omics feature matrix. It works in seven steps across three modules. In each module the researcher can comment on and edit the intermediate output before continuing.
 
 | Module | Steps | Package |
 | --- | --- | --- |
@@ -66,7 +66,7 @@ BiocManager::install("DESeq2")
 
 The optional `fitType = "glmGamPoi"` setting also needs the Bioconductor package glmGamPoi.
 
-## Quick test (no API key needed)
+## Quick test
 
 `run_example.py` runs the code-only steps on the example task GSE233985 (`evaluation/example/`), without a language model. The decisions that the language-model steps (1, 3 and 5) made are read from a saved statLens run of the same task (`evaluation/evaluation-statLens/example_run/`). The script then:
 
