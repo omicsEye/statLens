@@ -37,7 +37,7 @@ statLens takes three inputs: a study description that includes the scientific hy
 | Path | Contents |
 | --- | --- |
 | [`statlens/`](statlens) | The code and prompts of each step. |
-| [`run_example.py`](run_example.py) | A quick test that runs steps 4, 6 and 7 on the example task without an API key (see [Quick test](#quick-test-no-api-key-needed)). |
+| [`run_example.py`](run_example.py) | A quick test that runs steps 4, 6 and 7 on the example task without an API key (see [Quick test](#quick-test)). |
 | [`examples/`](examples) | One complete analysis: GSE326073, mouse liver RNA-seq (DHT vs. vehicle), with inputs and results. |
 | [`evaluation/`](evaluation) | The three evaluated conditions (statLens, autonomous agent, LLM only), the scoring rules and one example task (GSE233985) with its answer key. |
 | [`result/figure_evaluation/`](result/figure_evaluation) | The evaluation figure of the paper. Each panel has its data, plotting script and rendered output. |
